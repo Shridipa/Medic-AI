@@ -1,0 +1,56 @@
+# Core Dependencies
+torch==2.12.0
+torchvision==0.27.0
+pytorch-lightning==2.1.0
+
+# Model Architectures
+transformers>=4.34.0
+timm>=0.9.7
+efficientnet-pytorch>=0.7.1
+
+# Vision & Processing
+opencv-python>=4.8.0
+pillow>=11.0.0
+numpy>=1.26.0
+scikit-image>=0.23.0
+
+# NLP & Text Processing
+scikit-learn>=1.4.0
+nltk>=3.8.1
+
+# Explainability
+grad-cam>=1.4.8
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Retrieval & Embeddings
+faiss-cpu>=1.14.2
+sentence-transformers>=2.3.0
+
+# API & Frontend
+fastapi>=0.104.0
+uvicorn>=0.24.0
+streamlit>=1.28.0
+pydantic>=2.4.0
+python-multipart>=0.0.6
+
+# Utilities
+pandas>=2.1.0
+tqdm>=4.66.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Experiment Tracking
+wandb>=0.17.0
+
+# Data Loading
+datasets>=2.14.4
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Deployment
+docker==6.1.0
+gunicorn==21.2.0

@@ -1,0 +1,61 @@
+# .gitignore for Medic AI
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# PyTorch / Deep Learning
+*.pt
+*.pth
+checkpoint*
+model*.pkl
+*.onnx
+
+# Data & Datasets
+datasets/
+data/
+*.zip
+*.tar
+*.tar.gz
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Results & Outputs
+outputs/
+results/
+visualizations/
+*.csv
+*.json (partial - keep config files)
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Weights & Biases
+wandb/

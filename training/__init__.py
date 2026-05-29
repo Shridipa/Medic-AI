@@ -1,0 +1,1 @@
+"""Medic AI Training Package"""

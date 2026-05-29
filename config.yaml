@@ -1,0 +1,187 @@
+# MEDIC AI — Multimodal Medical AI Assistant Configuration
+# Phase 1: Medical Image Analysis Pipeline
+
+# ============================================================================
+# PROJECT METADATA
+# ============================================================================
+project:
+  name: "Medic AI - Multimodal Medical Assistant"
+  version: "1.0.0-phase1"
+  description: "Research-grade multimodal medical AI system for disease prediction and explainable diagnostics"
+  author: "Research Team"
+  research_focus: "Computer Vision, NLP, Multimodal AI, Explainable AI"
+
+# ============================================================================
+# DATASET CONFIGURATION
+# ============================================================================
+datasets:
+  phase1:
+    name: "Kaggle Chest X-ray Pneumonia"
+    source: "kaggle"
+    path: "./datasets/chest_xray"
+    classes: ["NORMAL", "PNEUMONIA"]
+    splits:
+      train: 0.7
+      val: 0.15
+      test: 0.15
+    image_size: 224
+    augmentation: true
+    
+  phase2:
+    name: "NIH ChestX-ray14"
+    source: "download"
+    classes: ["Pneumonia", "Tuberculosis", "Normal", "COVID-19"]
+    
+  phase3:
+    name: "CheXpert"
+    source: "academic"
+    description: "Stanford's large-scale chest X-ray dataset"
+
+# ============================================================================
+# MODEL ARCHITECTURES — PHASE 1
+# ============================================================================
+models:
+  baseline_cnn:
+    name: "ResNet50"
+    type: "cnn"
+    pretrained: true
+    input_size: 224
+    num_classes: 2
+    description: "CNN baseline for rapid prototyping"
+    
+  efficient_model:
+    name: "EfficientNetB4"
+    type: "cnn"
+    pretrained: true
+    input_size: 380
+    num_classes: 2
+    description: "Efficiency-optimized architecture"
+    
+  vision_transformer:
+    name: "ViT-Base"
+    type: "transformer"
+    pretrained: true
+    patch_size: 16
+    num_heads: 12
+    hidden_dim: 768
+    num_layers: 12
+    input_size: 224
+    num_classes: 2
+    description: "Vision Transformer for superior generalization"
+
+# ============================================================================
+# TRAINING CONFIGURATION
+# ============================================================================
+training:
+  batch_size: 32
+  num_epochs: 100
+  early_stopping_patience: 15
+  learning_rate: 1e-4
+  warmup_epochs: 5
+  
+  optimizer: "AdamW"
+  scheduler: "cosine"
+  
+  loss_function: "CrossEntropyLoss"
+  
+  device: "auto"  # or "cuda", "cpu" - "auto" uses cuda if available
+  precision: 32   # or 16 for mixed precision
+  
+  augmentation:
+    enabled: true
+    random_horizontal_flip: true
+    random_vertical_flip: false
+    color_jitter: true
+    random_rotation: true
+    
+  regularization:
+    dropout: 0.3
+    weight_decay: 1e-4
+
+# ============================================================================
+# EVALUATION METRICS
+# ============================================================================
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "specificity"
+    - "sensitivity"
+    
+  metrics_per_class: true
+  confusion_matrix: true
+  roc_curve: true
+
+# ============================================================================
+# EXPLAINABILITY — Grad-CAM Visualization
+# ============================================================================
+explainability:
+  enabled: true
+  method: "grad_cam"
+  target_layers:
+    resnet50: "layer4"
+    efficientnet: "conv_head"
+    vit: "blocks"
+  
+  visualization:
+    overlay_on_image: true
+    colormap: "jet"
+    alpha: 0.4
+
+# ============================================================================
+# INFERENCE CONFIGURATION
+# ============================================================================
+inference:
+  batch_size: 16
+  confidence_threshold: 0.5
+  top_k_predictions: 3
+  return_attention_maps: true
+  return_confidence_scores: true
+  
+  optimization:
+    use_quantization: false
+    use_onnx: false
+    use_tensorrt: false
+
+# ============================================================================
+# EXPERIMENT TRACKING
+# ============================================================================
+experiment_tracking:
+  enabled: true
+  tool: "wandb"  # "wandb" or "tensorboard"
+  project_name: "medic-ai-phase1"
+  log_frequency: 100
+  save_best_model: true
+
+# ============================================================================
+# BACKEND API CONFIGURATION
+# ============================================================================
+backend:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  max_upload_size_mb: 25
+  allowed_image_formats: ["jpg", "jpeg", "png"]
+
+# ============================================================================
+# FRONTEND CONFIGURATION
+# ============================================================================
+frontend:
+  host: "0.0.0.0"
+  port: 8501
+  theme: "light"
+  max_upload_size_mb: 25
+
+# ============================================================================
+# DIRECTORIES
+# ============================================================================
+directories:
+  data: "./datasets"
+  models: "./models/checkpoints"
+  logs: "./logs"
+  outputs: "./outputs"
+  results: "./results"
+  visualizations: "./visualizations"
